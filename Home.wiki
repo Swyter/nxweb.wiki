@@ -12,7 +12,7 @@ CGI is not an option as it gets loaded and unloaded on every request. Writing a 
 
 Before writing NXWEB I evaluated a number of existing light/embeddable web servers (mongoose, microhttpd, libevent, G-WAN) each one having their own drawbacks (talk about it later).
 
-==== What NXWEB offers:
+=== What NXWEB offers:
 
 * very good performance (requests per second); see benchmarks
 * can serve thousands concurrent requests
@@ -27,7 +27,7 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 * can be run as daemon; relaunches itself on error
 * open source
 
-==== Limitations:
+=== Limitations:
 * no SSL support
 * depends on libev library
 * only tested on Linux
@@ -46,7 +46,7 @@ Number of network and worker threads is configured via #define directives.
 
 == API
 
-See source code. hello.c and sendfile.c are examples of user modules. nxweb.h contains function and struct definitions.
+See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {{{sendfile.c}}} are examples of user modules. nxweb.h contains function and struct definitions.
 
 == Benchmarks
 
@@ -54,7 +54,7 @@ TBD
 
 == Building from source
 
-# Prerequisites: libev 4 library (your distro might have it in repo; otherwise build from source)
-# Download source
-# Run make
+# Prerequisites: [[http://software.schmorp.de/pkg/libev.html|libev 4 library]] (your distro might have it in repo; otherwise build from source)
+# Download [[https://bitbucket.org/yarosla/nxweb/src|source]]
+# Run {{{make}}}
 
