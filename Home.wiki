@@ -54,16 +54,16 @@ See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {
 Results are in thousands requests per second. F = failed. NA = not supported.
 
 |=Test             |= NXWEB  |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello 100 ka   | 67 / 63 | 62     | 30 / 74   | NA | 55 | 37 |
-|2. hello 100      | 16 / 15 | 16     | 19 / 15   | 13 | 16 | 19 |
-|3. hello 1000 ka  | 57 / 57 | 57     | 22 / 44   | NA | 10 | 33 |
-|4. hello 1000     | 13 / 13 | 15     | 16 / 14   | 12 | 14 | 15 |
-|5. hello 10000 ka | 52 / 53 | 55     | F / F     | NA | F  | F  |
-|6. hello 10000    | 6 / 6   | 12     | F / F     | F  | 7  | F  |
-|7. file 2.3K ka   | 54      | 55     | NA        | NA | 10 | 17 |
-|8. file 2.3K      | 14      | 16     | NA        | NA | 11 | 17 |
-|9. file 100K ka   | 11      | 15     | NA        | NA | 6  | 4  |
-|10. file 100K     | 8       | 8      | NA        | NA | 5  | 4  |
+|1. hello 100 ka   | 73 / 69 | 64     | 30 / 75   | NA | 60  | 37  |
+|2. hello 100      | 17 / 17 | 17     | 19 / 15   | 13 | 18  | 19  |
+|3. hello 1000 ka  | 60 / 58 | 58     | 22 / 44   | NA | 51  | 33  |
+|4. hello 1000     | 14 / 14 | 16     | 16 / 14   | 12 | 16  | 15  |
+|5. hello 10000 ka | 54 / 53 | 55     | F / F     | NA | F   | F   |
+|6. hello 10000    | 7 / 7   | 12     | F / F     | F  | 7   | F   |
+|7. file 2.3K ka   | 54      | 55     | NA        | NA | 10  | 25  |
+|8. file 2.3K      | 14      | 16     | NA        | NA | 11  | 17  |
+|9. file 100K ka   | 11      | 15     | NA        | NA | 6   | 15  |
+|10. file 100K     | 8       | 8      | NA        | NA | 5   | 8   |
 |11. file 2.1M ka  | 0.6     | 0.6    | NA        | NA | 0.3 | 0.6 |
 |12. file 2.1M     | 0.6     | 0.6    | NA        | NA | 0.3 | 0.6 |
 
@@ -88,7 +88,7 @@ Server notes:
 * [[http://gwan.ch/|G-WAN]]: performance of this server is very good, it is also very convenient to use - it autocompiles on the fly all source files put in special directory; I found it quite unstable though: segfaults on some static files, hangs on its own sample scripts; another big disadvantage is that it is closed-source
 * [[http://libevent.org/|libevent]]: standard implementation of evhttp is single-threaded; second measurement in table is received from custom multi-threaded version (several instances of evhttp launched in 4 threads, listening to the same socket); not sure if this hack affects stability
 * [[http://www.gnu.org/s/libmicrohttpd/|GNU microhttpd]]: don't seem to support keep-alive; awkward API
-* [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool; uses thread per connection model, which is certainly not very efficient
+* [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool; uses thread per connection model, which is certainly not very efficient and takes a lot of memory
 * [[http://nginx.org|nginx]]: using default setup as installed from ubuntu 11.10 repo (v.1.0.5); in "hello" tests request /.htaccess file, which gives an error [hopefully] without invlving filesystem; no aio/directio/sendfile optimizations turned on
 
 == Building from source
