@@ -50,15 +50,15 @@ See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {
 
 == Benchmarks
 
-Results are in thousands requests per second.
+Results are in thousands requests per second. F = failed.
 
-|=Test |= NXWEB |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello.c | 67/63* | 62 | 30/74** | 12 | 54 | 35 |
-|2. hello.c | 16/15 | 16 | 19/15** | 13 | 16 |  |
-|3. hello.c | 56/57 | 57 | 22/44** |  |  |  |
-|4. hello.c | 13/13 | 15 | 16/14** |  |  |  |
-|5. hello.c | 52/53 | 55 | F/F |  |  |  |
-|6. hello.c | 6/6 | 12 | F/F |  |  |  |
+|=Test             |= NXWEB*|= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
+|1. hello 100 ka   | 67/63  | 62     | 30/74**   | 13 | 54 | 35 |
+|2. hello 100      | 16/15  | 16     | 19/15**   | 13 | 16 |    |
+|3. hello 1000 ka  | 57/57  | 57     | 22/44**   |    |    |    |
+|4. hello 1000     | 13/13  | 15     | 16/14**   |    |    |    |
+|5. hello 10000 ka | 52/53  | 55     | F/F       |    |    |    |
+|6. hello 10000    | 6/6    | 12     | F/F       |    |    |    |
 
 Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, keep-alive (ab -c 100 -n 320000 -k)
