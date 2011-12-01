@@ -81,7 +81,7 @@ Test descriptions:
 # Disk file 2.1 MiB; 400 concurrent connections, keep-alive
 # Disk file 2.1 MiB; 400 concurrent connections, no keep-alive
 
-I was under the impression that it was performance of benchmarking program (ApacheBench) that was limiting factor for last two test with large files. Results for NXWEB, G-WAN and nginx are just too close.
+I was under the impression that it was performance of benchmarking program (ApacheBench) that was limiting factor in the last two tests with large files. Results for NXWEB, G-WAN and nginx are just too close.
 
 Server notes:
 * NXWEB: first measurement is for inprocess handler, second is for inworker handler
