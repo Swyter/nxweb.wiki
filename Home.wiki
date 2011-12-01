@@ -50,15 +50,15 @@ See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {
 
 == Benchmarks
 
-Results are in thousands requests per second. F = failed.
+Results are in thousands requests per second. F = failed. NA = not supported.
 
-|=Test             |= NXWEB*|= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello 100 ka   | 67/63  | 62     | 30/74**   | 13 | 54 | 35 |
-|2. hello 100      | 16/15  | 16     | 19/15**   | 13 | 16 |    |
-|3. hello 1000 ka  | 57/57  | 57     | 22/44**   |    |    |    |
-|4. hello 1000     | 13/13  | 15     | 16/14**   |    |    |    |
-|5. hello 10000 ka | 52/53  | 55     | F/F       |    |    |    |
-|6. hello 10000    | 6/6    | 12     | F/F       |    |    |    |
+|=Test             |= NXWEB |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
+|1. hello 100 ka   | 67/63  | 62     | 30/74     | NA | 55 | 35 |
+|2. hello 100      | 16/15  | 16     | 19/15     | 13 | 16 | 19 |
+|3. hello 1000 ka  | 57/57  | 57     | 22/44     | NA | 10 |  |
+|4. hello 1000     | 13/13  | 15     | 16/14     | 12 | 14 | 15 |
+|5. hello 10000 ka | 52/53  | 55     | F/F       | NA | F  |  |
+|6. hello 10000    | 6/6    | 12     | F/F       | F  | 7  |  |
 
 Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, keep-alive (ab -c 100 -n 320000 -k)
@@ -67,6 +67,13 @@ Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, no keep-alive (ab -c 1000 -n 32000)
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, keep-alive (ab -c 10000 -n 400000 -k)
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, no keep-alive (ab -c 10000 -n 40000)
+
+Server notes:
+* NXWEB: first measurement is for inprocess handler, second - is for inworker handler
+* [[http://libevent.org/|libevent]]: standard implementation of evhttp is single-threaded; second measurement in table is received from several instances of evhttp launched in 4 threads, listening to the same socket; not sure if this hack has drawbacks
+* [[http://www.gnu.org/s/libmicrohttpd/|GNU microhttpd]]: don't seem to support keep-alive
+* [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool
+* nginx: using default setup as installed from ubuntu 11.10 repo (v.1.0.5)
 
 == Building from source
 
