@@ -53,10 +53,20 @@ See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {
 Results are in thousands requests per second.
 
 |=Test |= NXWEB |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello.c | 67/63* | 61 | 30/74** | 12 | 54 | 35 |
+|1. hello.c | 67/63* | 62 | 30/74** | 12 | 54 | 35 |
+|2. hello.c | 16/15 | 16 | 19/15** | 13 | 16 |  |
+|3. hello.c | 56/57 | 57 | 22/44** |  |  |  |
+|4. hello.c | 13/13 | 15 | 16/14** |  |  |  |
+|5. hello.c | 52/53 | 55 | F/F |  |  |  |
+|6. hello.c | 6/6 | 12 | F/F |  |  |  |
 
 Test descriptions:
-# Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent; ab -c 100 -n 320000
+# Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, keep-alive (ab -c 100 -n 320000 -k)
+# Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, no keep-alive (ab -c 100 -n 32000)
+# Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, keep-alive (ab -c 1000 -n 320000 -k)
+# Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, no keep-alive (ab -c 1000 -n 32000)
+# Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, keep-alive (ab -c 10000 -n 400000 -k)
+# Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, no keep-alive (ab -c 10000 -n 40000)
 
 == Building from source
 
