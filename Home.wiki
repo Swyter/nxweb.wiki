@@ -14,7 +14,7 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 
 === What NXWEB offers:
 
-* very good performance (requests per second); see benchmarks
+* good performance; see benchmarks below
 * can serve thousands concurrent requests
 * small memory footprint
 * multi-threaded model designed to scale
@@ -28,6 +28,7 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 * open source
 
 === Limitations:
+
 * no SSL support
 * depends on libev library
 * only tested on Linux
@@ -61,10 +62,10 @@ Results are in thousands requests per second. F = failed. NA = not supported.
 |6. hello 10000    | 6 / 6   | 12     | F / F     | F  | 7  | F  |
 |7. file 2.3K ka   | 54      | 55     | NA        | NA | 10 | 17 |
 |8. file 2.3K      | 14      | 16     | NA        | NA | 11 | 17 |
-|9. file 100K ka   | 11      | 15     | NA        | NA | 6  |  |
-|10. file 100K     | 8       | 8      | NA        | NA | 5  |  |
-|11. file 2.1M ka  |       |      | NA     | NA  |   |  |
-|12. file 2.1M     |       |      | NA     | NA  |   |  |
+|9. file 100K ka   | 11      | 15     | NA        | NA | 6  | 4  |
+|10. file 100K     | 8       | 8      | NA        | NA | 5  | 4  |
+|11. file 2.1M ka  | 0.6     | 0.6    | NA        | NA | 0.3 | 0.6 |
+|12. file 2.1M     | 0.6     | 0.6    | NA        | NA | 0.3 | 0.6 |
 
 Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, keep-alive (ab -c 100 -n 320000 -k)
@@ -75,14 +76,20 @@ Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, no keep-alive (ab -c 10000 -n 40000)
 # Disk file 2.3 KiB; 400 concurrent connections, keep-alive
 # Disk file 2.3 KiB; 400 concurrent connections, no keep-alive
+# Disk file 100 KiB; 400 concurrent connections, keep-alive
+# Disk file 100 KiB; 400 concurrent connections, no keep-alive
+# Disk file 2.1 MiB; 400 concurrent connections, keep-alive
+# Disk file 2.1 MiB; 400 concurrent connections, no keep-alive
+
+I was under the impression that it was performance of benchmarking program (ApacheBench) that was limiting factor for last two test with large files. Results for NXWEB, G-WAN and nginx are just too close.
 
 Server notes:
 * NXWEB: first measurement is for inprocess handler, second is for inworker handler
-* [[http://libevent.org/|libevent]]: standard implementation of evhttp is single-threaded; second measurement in table is received from several instances of evhttp launched in 4 threads, listening to the same socket; not sure if this hack has drawbacks
-* [[http://www.gnu.org/s/libmicrohttpd/|GNU microhttpd]]: don't seem to support keep-alive
-* [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool
-* [[http://nginx.org|nginx]]: using default setup as installed from ubuntu 11.10 repo (v.1.0.5); in "hello" tests request /.htaccess file, which gives an error [hopefully] without invlving filesystem
 * [[http://gwan.ch/|G-WAN]]: performance of this server is very good, it is also very convenient to use - it autocompiles on the fly all source files put in special directory; I found it quite unstable though: segfaults on some static files, hangs on its own sample scripts; another big disadvantage is that it is closed-source
+* [[http://libevent.org/|libevent]]: standard implementation of evhttp is single-threaded; second measurement in table is received from custom multi-threaded version (several instances of evhttp launched in 4 threads, listening to the same socket); not sure if this hack affects stability
+* [[http://www.gnu.org/s/libmicrohttpd/|GNU microhttpd]]: don't seem to support keep-alive; awkward API
+* [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool; uses thread per connection model, which is certainly not very efficient
+* [[http://nginx.org|nginx]]: using default setup as installed from ubuntu 11.10 repo (v.1.0.5); in "hello" tests request /.htaccess file, which gives an error [hopefully] without invlving filesystem; no aio/directio/sendfile optimizations turned on
 
 == Building from source
 
