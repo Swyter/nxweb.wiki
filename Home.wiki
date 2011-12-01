@@ -1,35 +1,60 @@
-== Welcome ==
+= NXWEB =
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+Ultra-fast and super-lightweight web server for applications written in C.
 
-=== Wiki features ===
+== Rationale ==
 
-This wiki uses the [[http://www.wikicreole.org/|Creole]] syntax, and is fully compatible with the 1.0 specification.
+Sometimes web applications need small and fast components that are best written in C.
 
-The wiki itself is actually a mercurial repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+Example: ad banner rotation engine. It gets invoked many times on every page of your site producing little HTML snippets based on predefined configuration. How would you implement it?
 
-Go ahead and try:
+CGI is not an option as it gets loaded and unloaded on every request. Writing a module for your main web server such as Apache httpd or nginx gives best performance but server's API isn't very friendly (take a look at basic hello-world module for nginx here, not talking about dealing with shared memory, etc.). What we need is sort of servlet container for C (like Java has).
 
-{{{
-$ hg clone https://bitbucket.org/yarosla/nxweb/wiki
-}}}
+Before writing NXWEB I evaluated a number of existing light/embeddable web servers (mongoose, microhttpd, libevent, G-WAN) each one having their own drawbacks (talk about it later).
 
-Wiki pages are normal files, with the .wiki extension. You can edit them locally, as well as creating new ones.
+==== What NXWEB offers:
 
-=== Syntax highlighting ===
+* very good performance (requests per second); see benchmarks
+* can serve thousands concurrent requests
+* small memory footprint
+* multi-threaded model designed to scale
+* exceptionally light code base
+* simple API
+* decent HTTP protocol handling
+* keep-alive connections
+* non-blocking sendfile support
+* modular design for developers
+* can be run as daemon; relaunches itself on error
+* open source
 
-You can also highlight snippets of text, we use the excellent [[http://www.pygments.org/|Pygments]] library.
+==== Limitations:
+* no SSL support
+* depends on libev library
+* only tested on Linux
 
-Here's an example of some Python code:
+== Architecture ==
 
-{{{
-#!python
+Main thread binds TCP port, accepts connections and distributes them among network threads.
 
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
-}}}
+//Network threads// work in non-blocking fashion (using libev) handling HTTP protocol exchange. There should be no need in using more network threads than the number of CPU cores you have, as every thread is very efficient and can easily handle thousands of concurrent connections.
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [[http://pygments.org/docs/lexers/|the vast library of Pygment lexers]], we accept the 'short name' or the 'mimetype' of anything in there.
+After receiving complete HTTP request network thread finds and invokes application's //URI handler//. The invocation could happen within network thread (should only be used for quick non-blocking handlers) or within worker thread (should be used for slower or blocking handlers).
 
-Have fun!
+//Worker threads// are organized in pool. Each thread takes new job from queue, invokes URI handler, signals network thread after handler completes the job. If your handler is slow, you need to configure more worker threads.
+
+Number of network and worker threads is configured via #define directives.
+
+== API
+
+See source code. hello.c and sendfile.c are examples of user modules. nxweb.h contains function and struct definitions.
+
+== Benchmarks
+
+TBD
+
+== Building from source
+
+# Prerequisites: libev 4 library (your distro might have it in repo; otherwise build from source)
+# Download source
+# Run make
+
