@@ -52,13 +52,19 @@ See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {
 
 Results are in thousands requests per second. F = failed. NA = not supported.
 
-|=Test             |= NXWEB |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello 100 ka   | 67/63  | 62     | 30/74     | NA | 55 | 35 |
-|2. hello 100      | 16/15  | 16     | 19/15     | 13 | 16 | 19 |
-|3. hello 1000 ka  | 57/57  | 57     | 22/44     | NA | 10 | 31 |
-|4. hello 1000     | 13/13  | 15     | 16/14     | 12 | 14 | 15 |
-|5. hello 10000 ka | 52/53  | 55     | F/F       | NA | F  | F  |
-|6. hello 10000    | 6/6    | 12     | F/F       | F  | 7  | F  |
+|=Test             |= NXWEB  |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
+|1. hello 100 ka   | 67 / 63 | 62     | 30 / 74   | NA | 55 | 35 |
+|2. hello 100      | 16 / 15 | 16     | 19 / 15   | 13 | 16 | 19 |
+|3. hello 1000 ka  | 57 / 57 | 57     | 22 / 44   | NA | 10 | 31 |
+|4. hello 1000     | 13 / 13 | 15     | 16 / 14   | 12 | 14 | 15 |
+|5. hello 10000 ka | 52 / 53 | 55     | F / F     | NA | F  | F  |
+|6. hello 10000    | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|7. file 2.3K ka   | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|8. file 2.3K      | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|9. file 100K ka   | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|10. file 100K     | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|11. file 2.1M ka  | 6 / 6   | 12     | F / F     | F  | 7  | F  |
+|12. file 2.1M     | 6 / 6   | 12     | F / F     | F  | 7  | F  |
 
 Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 100 concurrent, keep-alive (ab -c 100 -n 320000 -k)
@@ -67,6 +73,8 @@ Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, no keep-alive (ab -c 1000 -n 32000)
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, keep-alive (ab -c 10000 -n 400000 -k)
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, no keep-alive (ab -c 10000 -n 40000)
+# Disk file 2.3 KiB; 400 concurrent connections, keep-alive
+# Disk file 2.3 KiB; 400 concurrent connections, no keep-alive
 
 Server notes:
 * NXWEB: first measurement is for inprocess handler, second is for inworker handler
