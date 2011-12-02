@@ -49,6 +49,10 @@ Numbers of network and worker threads are configured via #define directives.
 
 See [[https://bitbucket.org/yarosla/nxweb/src|source code]]. {{{hello.c}}} and {{{sendfile.c}}} are examples of user modules. nxweb.h contains function and struct definitions.
 
+== Benchmarks
+
+See [[Benchmarks|NXWEB benchmarks here]].
+
 == Building from source
 
 # Prerequisites: [[http://software.schmorp.de/pkg/libev.html|libev 4 library]] (your distro might have it in repo; otherwise build from source)
