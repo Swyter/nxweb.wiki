@@ -1,4 +1,4 @@
-= Benchmarks
+= NXWEB Benchmarks
 
 Results are in thousands requests per second. F = failed. NA = not supported.
 
