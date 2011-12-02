@@ -38,4 +38,4 @@ Server notes:
 * [[http://libevent.org/|libevent]]: standard implementation of evhttp is single-threaded; second measurement in table is received from custom multi-threaded version (several instances of evhttp launched in 4 threads, listening to the same socket); not sure if this hack affects stability
 * [[http://www.gnu.org/s/libmicrohttpd/|GNU microhttpd]]: don't seem to support keep-alive; awkward API
 * [[http://code.google.com/p/mongoose/|mongoose]]: configured with 2500 threads in pool; uses thread per connection model, which is certainly not very efficient and takes a lot of memory
-* [[http://nginx.org|nginx]]: using default setup as installed from ubuntu 11.10 repo (v.1.0.5); in "hello" tests request /.htaccess file, which gives an error [hopefully] without invlving filesystem; no aio/directio/sendfile optimizations turned on
+* [[http://nginx.org|nginx]]: v.1.0.5; using default setup; in "hello" tests request /.htaccess file, which gives an error [hopefully] without invlving filesystem; no aio/directio optimizations turned on; only sendfile turned on
