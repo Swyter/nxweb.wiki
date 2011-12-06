@@ -8,6 +8,7 @@ Results are in thousands requests per second. F = failed. NA = not supported. Me
 |3. hello 1000 ka  | 115 / 72 | 115    | 21 / 43   | 130 | 180 | 120 |
 |4. hello 1000     | 41 / 36  | 36     | 14 / 30   | 12  | 35  | 27  |
 |5. hello 10000 ka | 90 / 65  | 108    | 23 / 40   | 116 | 119 | 100 |
+|5.1. real concurrency| 10000 | 3000-5000 | 10000 | 600-1000 | 1500-1700 | 9500-10000 |
 |6. hello 10000    | 36 / 34  | 33     | 14 / 27   | 9   | 20  | 22  |
 |7. file 2.3K ka   | 87       | 100    | NA        | NA  | 5   | 90  |
 |8. file 2.3K      | 38       | 38     | NA        | NA  | 12  | 22  |
@@ -22,6 +23,7 @@ Test descriptions:
 # Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, keep-alive (httpress -c 1000 -n 1000000 -t 4 -k)
 # Minimal handler returning '<p>Hello, world!</p>'; 1000 concurrent, no keep-alive (httpress -c 1000 -n 500000 -t 4)
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, keep-alive (httpress -c 10000 -n 1000000 -t 4 -k)
+## httpress tool allows to calculate real concurrency, the number of actually active connections participating in test
 # Minimal handler returning '<p>Hello, world!</p>'; 10000 concurrent, no keep-alive (httpress -c 10000 -n 500000 -t 4)
 # Disk file 2.3 KiB; 400 concurrent connections, keep-alive
 # Disk file 2.3 KiB; 400 concurrent connections, no keep-alive
