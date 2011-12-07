@@ -3,11 +3,11 @@
 Results are in thousands requests per second. F = failed. NA = not supported. Measured by [[https://bitbucket.org/yarosla/httpress/|httpress]] on 4-core CPU.
 
 |=Test             |= NXWEB   |= G-WAN |= libevent |= microhttpd |= mongoose |= nginx |
-|1. hello 100 ka   | 136 / 81 | 115    | 30 / 69   | 132 | 190 | 132 |
-|2. hello 100      | 42 / 36  | 38     | 15 / 32   | 13  | 34  | 28  |
-|3. hello 1000 ka  | 115 / 72 | 115    | 21 / 43   | 130 | 180 | 120 |
+|1. hello 100 ka   | 136 / 97 | 115    | 30 / 69   | 132 | 190 | 132 |
+|2. hello 100      | 42 / 37  | 38     | 15 / 32   | 13  | 34  | 28  |
+|3. hello 1000 ka  | 115 / 93 | 115    | 21 / 43   | 130 | 180 | 120 |
 |4. hello 1000     | 41 / 36  | 36     | 14 / 30   | 12  | 35  | 27  |
-|5. hello 10000 ka | 90 / 65  | 108    | 23 / 40   | 116 | 119 | 100 |
+|5. hello 10000 ka | 90 / 76  | 108    | 23 / 40   | 116 | 119 | 100 |
 |5.1. real concurrency| 10000 | 3000-5000 | 10000 | 600-1000 | 1500-1700 | 9500-10000 |
 |6. hello 10000    | 36 / 34  | 33     | 14 / 27   | 9   | 20  | 22  |
 |7. file 2.3K ka   | 87       | 100    | NA        | NA  | 5   | 90  |
