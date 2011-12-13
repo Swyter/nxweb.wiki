@@ -68,3 +68,6 @@ Please report issues via [[https://bitbucket.org/yarosla/nxweb/issues|issue trac
 {{http://groups.google.com/intl/en/images/logos/groups_logo_sm.gif}}\\
 **nxweb**\\
 [[http://groups.google.com/group/nxweb?hl=en|Visit this group]]
+
+**nxweb-ru** (in Russian)\\
+[[http://groups.google.com/group/nxweb-ru?hl=ru|Visit this group]]
