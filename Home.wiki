@@ -59,3 +59,12 @@ See [[Benchmarks|NXWEB benchmarks here]].
 # Download [[https://bitbucket.org/yarosla/nxweb/src|source]]
 # Run {{{make}}}
 
+== Issues
+
+Please report issues via [[https://bitbucket.org/yarosla/nxweb/issues|issue tracker]].
+
+== Discussions & Announcements
+
+{{http://groups.google.com/intl/en/images/logos/groups_logo_sm.gif}}\\
+**nxweb**\\
+[[http://groups.google.com/group/nxweb?hl=en|Visit this group]]
