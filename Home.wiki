@@ -30,14 +30,13 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 === Limitations:
 
 * no SSL support
-* depends on libev library
 * only tested on Linux
 
 == Architecture ==
 
 Main thread binds TCP port, accepts connections and distributes them among network threads.
 
-//Network threads// work in non-blocking fashion (using libev) handling HTTP protocol exchange. There should be no need in using more network threads than the number of CPU cores you have, as every thread is very efficient and can easily handle thousands of concurrent connections.
+//Network threads// work in non-blocking fashion (using epoll) handling HTTP protocol exchange. There should be no need in using more network threads than the number of CPU cores you have, as every thread is very efficient and can easily handle thousands of concurrent connections.
 
 After receiving complete HTTP request network thread finds and invokes application's //URI handler//. The invocation could happen within network thread (should only be used for quick non-blocking handlers) or within worker thread (should be used for slower or blocking handlers).
 
@@ -55,7 +54,6 @@ See [[Benchmarks|NXWEB benchmarks here]].
 
 == Building from source
 
-# Prerequisites: [[http://software.schmorp.de/pkg/libev.html|libev 4 library]] (your distro might have it in repo; otherwise build from source)
 # Download [[https://bitbucket.org/yarosla/nxweb/src|source]]
 # Run {{{make}}}
 
