@@ -11,7 +11,7 @@ Results are in thousands requests per second. F = failed. NA = not supported. Me
 |4. hello 1000     | 46 / 38  | 38     | 14 / 30   | 12  | 35  | 40  |
 |5. hello 10000 ka | 115 / 84 | 103    | 23 / 40   | 116 | 119 | 108 |
 |5.1. real concurrency| 9500-10000 | 9500-10000 | 10000 | 600-1000 | 1500-1700 | 4000-7000 |
-|5.2. memory footprint| 18-25Mb | 80-150Mb | - | - | - | 4x12Mb |
+|5.2. memory footprint| 28Mb  | 105Mb  | -         | -   | -   | 4x15Mb |
 |6. hello 10000    | 38 / 34  | 33     | 14 / 27   | 9   | 20  | 29  |
 |7. file 2.3K ka   | 133      | NA     | NA        | NA  | 5   | 98  |
 |7.1. file 2.3K ka cached | 145 | 120  | NA        | NA  | NA  | NA  |
