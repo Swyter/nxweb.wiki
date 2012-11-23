@@ -25,10 +25,13 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 * chunked requests and responses
 * SSL support (via GNUTLS)
 * HTTP proxy (with keep-alive connection pooling)
+* file cache for proxied content and custom handlers' output **NEW**
+* cached content can be served when backend is unavailable **NEW**
 * non-blocking sendfile support (with configurable small file memory cache)
 * cacheable gzip content encoding
 * cacheable image thumbnails with watermarks (via ImageMagick)
 * basic server-side includes (SSI) **NEW**
+* templating engine with page inheritance **NEW**
 * subrequests **NEW**
 * modular design for developers
 * can be run as daemon; relaunches itself on error
