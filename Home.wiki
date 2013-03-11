@@ -33,6 +33,7 @@ Before writing NXWEB I evaluated a number of existing light/embeddable web serve
 * basic server-side includes (SSI) **NEW**
 * templating engine with page inheritance **NEW**
 * subrequests **NEW**
+* integrated Python WSGI-server **NEW**
 * modular design for developers
 * can be run as daemon; relaunches itself on error
 * open source
